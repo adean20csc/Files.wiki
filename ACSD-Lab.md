@@ -123,33 +123,25 @@ ssh -F ssh_demo.cfg buildcam1.slmdemo -l ubuntu
 
 ## Git Subtrees
 
-This project uses git subtrees to pull in roles from CSC GitHub
+This project uses git subtrees to pull in roles from CSC GitHub.
 
-Pull updates using:
-### slmcam
+### Pull updates from [Automation/ansible-slmcam-role](https://github.csc.com/Automation/ansible-slmcam-role)
 ```bash
 $ git subtree pull --prefix=roles/slmcam git@github.csc.com:Automation/ansible-slmcam-role.git master --squash
 ```
-### slmawsinstance
+### Pull updates from [Automation/ansible-slmawsinstance-role](https://github.csc.com/Automation/ansible-slmawsinstance-role)
 ```bash
 $ git subtree pull --prefix=roles/slmawsinstance git@github.csc.com:Automation/ansible-slmawsinstance-role.git master --squash
 ```
 
-## Deploying SLM Lab Demo Sites
-The site.yml playbook defaults to a site_name of slmlab.  You can override these on the ansible command line by passing --extra-vars "site_name=slmdemo".  You will also need to reference an alternate ssh_*.cfg.
-
-### Layering on the Demo Accessability
-```bash
-ANSIBLE_SSH_ARGS="-F ssh_demo.cfg" ansible-playbook -i hosts demo.yml --vault-password-file ~/.vault_pass.txt --extra-vars "site_name=slmdemo"
-```
 #### temp tunnel for testing nginx on bastion
 ```bash
-ssh -F ssh_demo.cfg bastion.slmdemo -l ubuntu -L 8082:127.0.0.1:80 -N
+ssh -F ssh.cfg bastion.acsdlab -l ubuntu -L 8082:127.0.0.1:80 -N
 and
-ssh -F ssh_demo.cfg bastion.slmdemo -l ubuntu -L 8443:127.0.0.1:443 -N
+ssh -F ssh.cfg bastion.acsdlab -l ubuntu -L 8443:127.0.0.1:443 -N
 ```
 
 #### Tunnel to Windows 2008 & 2012 host via RDP
 ```bash
-ssh -F ssh_demo.cfg bastion.acsdlab -l ubuntu -L 3389:`ip of host`:3389 -N
+ssh -F ssh.cfg bastion.acsdlab -l ubuntu -L 3389:`ip of host`:3389 -N
 ```
