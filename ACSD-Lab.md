@@ -81,44 +81,40 @@ ANSIBLE_SSH_ARGS="-F ssh_demo.cfg" ansible-playbook -i hosts demo.yml --vault-pa
 
 ## SSH Tunneling and Proxy Access
 
-Actual shell sessions are disabled on the Bastion SSH jumpbox, use tunnel to endpoints in the Lab using:
+Actual shell sessions are disabled on the Bastion host, tunnel to endpoints in the Lab using:
 
-For an ssh target:
+For ssh sessions:
 ```bash
-ssh -i username/id_rsa bastion_public_ip -l username -L port:targethost:22 -N
+ssh -i username/id_rsa bastion_public_ip -l username -L port:*targethost*:22 -N
 ```
 and then ssh to localhost -p port
 
-for rdp target:
+For RDP sessions:
 ```bash
-ssh -i username/id_rsa bastion_public_ip -l username -L port:_targethost_:3389 -N
+ssh -i username/id_rsa bastion_public_ip -l username -L port:*targethost*:3389 -N
 ```
 and point remote desktop at localhost and port number
 
-### Bastion
+#### Bastion Host
 ```bash
-ssh -F ssh.cfg bastion.slmlab
-ssh -F ssh_demo.cfg bastion.slmdemo
+ssh -F ssh.cfg bastion.acsdlab
 ```
 
-### Manager
+#### Manager Host
 ```bash
-ssh -F ssh.cfg manager1.slmlab -l ubuntu
-ssh -F ssh_demo.cfg manager1.slmdemo -l ubuntu
+ssh -F ssh.cfg manager1.acsdlab -l ubuntu
 ```
 
-### Jenkins
+#### Jenkins on the Manager Host
 Establish an ssh tunnel on a free local port (e.g. 8081):
 ```bash
 ssh -F ssh.cfg bastion.slmlab -l ubuntu -L 8081:172.16.2.10:8080 -N
-ssh -F ssh_demo.cfg bastion.slmdemo -l ubuntu -L 8081:172.16.2.10:8080 -N
 ```
 Then point your browser as http://127.0.0.1:8081 and create a user.
 
-### Build CAM
+### Build CAM Host
 ```bash
-ssh -F ssh.cfg buildcam1.slmlab -l ubuntu
-ssh -F ssh_demo.cfg buildcam1.slmdemo -l ubuntu
+ssh -F ssh.cfg buildcam1.acsdlab -l ubuntu
 ```
 
 ## Git Subtrees
@@ -143,5 +139,5 @@ ssh -F ssh.cfg bastion.acsdlab -l ubuntu -L 8443:127.0.0.1:443 -N
 
 #### Tunnel to Windows 2008 & 2012 host via RDP
 ```bash
-ssh -F ssh.cfg bastion.acsdlab -l ubuntu -L 3389:`ip of host`:3389 -N
+ssh -F ssh.cfg bastion.acsdlab -l ubuntu -L 3389:*ip of host*:3389 -N
 ```
