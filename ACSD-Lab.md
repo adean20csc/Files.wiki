@@ -125,11 +125,11 @@ ssh -F ssh_demo.cfg buildcam1.slmdemo -l ubuntu
 
 This project uses git subtrees to pull in roles from CSC GitHub.
 
-### Pull updates from [Automation/ansible-slmcam-role](https://github.csc.com/Automation/ansible-slmcam-role)
+#### Pull updates from [Automation/ansible-slmcam-role](https://github.csc.com/Automation/ansible-slmcam-role)
 ```bash
 $ git subtree pull --prefix=roles/slmcam git@github.csc.com:Automation/ansible-slmcam-role.git master --squash
 ```
-### Pull updates from [Automation/ansible-slmawsinstance-role](https://github.csc.com/Automation/ansible-slmawsinstance-role)
+#### Pull updates from [Automation/ansible-slmawsinstance-role](https://github.csc.com/Automation/ansible-slmawsinstance-role)
 ```bash
 $ git subtree pull --prefix=roles/slmawsinstance git@github.csc.com:Automation/ansible-slmawsinstance-role.git master --squash
 ```
