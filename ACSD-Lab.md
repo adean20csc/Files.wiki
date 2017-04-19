@@ -54,7 +54,53 @@ echo 'your_vault_password' > ~/.vault_pass.txt
 Keep the vaulted credentials file out of Git using the .gitignore file in that folder.
 * Optionally a `~/.vault_pass.txt` file `chmod 600 ...` with your vault password (only use this option if you can ensure its security - i.e. NOT on a shared system)
 
-## Apply Playbook
+## Running the Ansible Playbooks
+
+The Ansible playbooks are driven by the variables that are located in various files as listed:
+
+#### hosts.ini
+
+The inventory is managed by the ``hosts.ini`` file. The format and contents of this file will vary depending on the automation being used.
+
+.. note::
+
+    The ``hosts.ini`` will contain :code:`[group]` headings that correspond to a module or the role the host will have within the module. Each :code:`[group]` name should match the corresponding ``group_vars/group_name.yml`` group variable file if it has one. All hosts listed should be under a :code:`[group]` heading.
+
+- **hosts.ini** - Copy the ``/opt/autodeploy/projects/dcaf/modules/bare-metal-os/inventory/host_vars/hosts.ini`` file to the ``/opt/autodeploy/projects/inventory/`` folder. Edit it to
+  reflect the number of hosts and correct host names for the  deployment. This file
+  should contain the DNS resolvable names of the hosts being deployed.
+
+The ``bare-metal-os/inventory/hosts.ini`` file contains the following:
+
+.. code-block:: bash
+
+    # ------------------------------------------------------------------
+    # Do not modify a [group:children] section, they are module specific
+    # ------------------------------------------------------------------
+
+    # This entry should always be present - do not modify
+    [autodeploynode]
+    localhost ansible_connection=local
+
+    # Global group for module variables, should contain all other groups.
+    [bare_metal_os]
+    autodeploynode
+    deploy
+
+    # Host(s) to be deployed - modify as needed
+    [deploy]
+    hostname-1
+    ...
+
+.. note::
+
+    Do not modify a group of groups :code:`[group:children]`. These groups are defined
+    by the module. Add the required hosts in the respective :code:`[group]` section
+    as needed.
+
+#### group_vars/all/main
+
+
 
 ### Build AWS Lab Bastion, Management and Jenkins Service
 ```bash
