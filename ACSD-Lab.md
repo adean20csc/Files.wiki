@@ -17,13 +17,40 @@ It uses the following Amazon Web Services:
 
 ## Prerequisites
 
-* Ansible => 2.2.0
-* AWS EC2 Credentials for the account
-* EC2 Credentials vaulted into file group_vars/all/aws_vault.yml, e.g.:
+This project has the following prerequisites:
+
+- Ansible => 2.2.0
+- AWS EC2 Credentials for the account
+- EC2 Credentials vaulted into file group_vars/all/aws_vault.yml
+
+## AWS Credentials
+
+Access to AWS requires the use of an access and secret key. These are stored as variables in an Ansible Vault file. First, create a `aws_vault.yml` file.
+
+```bash
+vim group_vars/all/aws_vault.yml
 ```
+
+Add the following variables:
+
+```yaml
+---
 ec2_access_key: 'your ec2 access key'
 ec2_secret_key: 'your ec2 secret key'
 ```
+
+Next encrypt the `aws_vault.yml` file.
+
+```
+ansible-vault encrypt group_vars/all/aws_vault.yml
+```
+
+Finally create a `.vault_pass.txt` in the ansible user's home folder that contains a single line with the password used to create the vault.
+
+```bash
+echo 'your_vault_password' > ~/.vault_pass.txt
+```
+
 Keep the vaulted credentials file out of Git using the .gitignore file in that folder.
 * Optionally a `~/.vault_pass.txt` file `chmod 600 ...` with your vault password (only use this option if you can ensure its security - i.e. NOT on a shared system)
 
