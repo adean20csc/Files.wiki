@@ -78,6 +78,7 @@ This project follows the default Ansible inventory hierarchy.
           win2008-1.yml
           win2012-1.yml
           vpc-ap-south-1.yml
+```
 
 ### hosts
 
