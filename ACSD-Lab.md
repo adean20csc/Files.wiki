@@ -149,7 +149,7 @@ and
 ssh -F ssh_demo.cfg bastion.slmdemo -l ubuntu -L 8443:127.0.0.1:443 -N
 ```
 
-#### Tunnel to windows 2016 endpoint rdp
+#### Tunnel to Windows 2008 & 2012 host via RDP
 ```bash
-ssh -F ssh_demo.cfg bastion.slmdemo -l ubuntu -L 3389:172.16.2.13:3389 -N
+ssh -F ssh_demo.cfg bastion.acsdlab -l ubuntu -L 3389:`ip of host`:3389 -N
 ```
