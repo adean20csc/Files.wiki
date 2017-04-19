@@ -54,19 +54,38 @@ echo 'your_vault_password' > ~/.vault_pass.txt
 Keep the vaulted credentials file out of Git using the .gitignore file in that folder.
 * Optionally a `~/.vault_pass.txt` file `chmod 600 ...` with your vault password (only use this option if you can ensure its security - i.e. NOT on a shared system)
 
-## Running the Ansible Playbooks
+## Prepare to run the Ansible Playbooks
 
-The Ansible playbooks are driven by the variables that are located in various files as listed:
+This project follows the default Ansible inventory hierarchy.
+```
+    -- hosts
+    -- /group_vars
+       -- /all
+            main.yml
+          bastion.yml
+          buildcam.yml
+          manager.yml
+          redhat6.yml
+          redhat7.yml
+          win2008.yml
+          win2012.yml
+    -- /host_vars
+          bastion-1.yml
+          buildcam-1.yml
+          manager-1.yml
+          redhat6-1.yml
+          redhat7-1.yml
+          win2008-1.yml
+          win2012-1.yml
+          vpc-ap-south-1.yml
 
-### hosts.ini
+### hosts
 
-The inventory is managed by the ``hosts.ini`` file. The format and contents of this file will vary depending on the automation being used.
+The inventory is managed by the ``hosts`` file. It contains the hosts and host groups to deploy. Edit it as needed for the deployment. This file should contain the DNS resolvable names of the hosts being deployed.
 
 **NOTE:**
 
 The ``hosts.ini`` will contain :code:`[group]` headings that correspond to a module or the role the host will have within the module. Each :code:`[group]` name should match the corresponding ``group_vars/group_name.yml`` group variable file if it has one. All hosts listed should be under a :code:`[group]` heading.
-
-- **hosts.ini** - The hosts.ini file contains the hosts and host groups to deploy. Edit it to as needed for the deployment. This file should contain the DNS resolvable names of the hosts being deployed.
 
 This is a snippet from the default hosts file for this project.
 ```
@@ -90,13 +109,9 @@ This is a snippet from the default hosts file for this project.
     redhat7
     ...
     
-.. note::
+### group_vars/all/main.yml
 
-    Do not modify a group of groups :code:`[group:children]`. These groups are defined
-    by the module. Add the required hosts in the respective :code:`[group]` section
-    as needed.
 
-#### group_vars/all/main
 
 
 
