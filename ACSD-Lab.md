@@ -58,40 +58,38 @@ Keep the vaulted credentials file out of Git using the .gitignore file in that f
 
 The Ansible playbooks are driven by the variables that are located in various files as listed:
 
-#### hosts.ini
+### hosts.ini
 
 The inventory is managed by the ``hosts.ini`` file. The format and contents of this file will vary depending on the automation being used.
 
-.. note::
+**NOTE:**
 
-    The ``hosts.ini`` will contain :code:`[group]` headings that correspond to a module or the role the host will have within the module. Each :code:`[group]` name should match the corresponding ``group_vars/group_name.yml`` group variable file if it has one. All hosts listed should be under a :code:`[group]` heading.
+The ``hosts.ini`` will contain :code:`[group]` headings that correspond to a module or the role the host will have within the module. Each :code:`[group]` name should match the corresponding ``group_vars/group_name.yml`` group variable file if it has one. All hosts listed should be under a :code:`[group]` heading.
 
-- **hosts.ini** - Copy the ``/opt/autodeploy/projects/dcaf/modules/bare-metal-os/inventory/host_vars/hosts.ini`` file to the ``/opt/autodeploy/projects/inventory/`` folder. Edit it to
-  reflect the number of hosts and correct host names for the  deployment. This file
-  should contain the DNS resolvable names of the hosts being deployed.
+- **hosts.ini** - The hosts.ini file contains the hosts and host groups to deploy. Edit it to as needed for the deployment. This file should contain the DNS resolvable names of the hosts being deployed.
 
-The ``bare-metal-os/inventory/hosts.ini`` file contains the following:
-
-.. code-block:: bash
-
-    # ------------------------------------------------------------------
-    # Do not modify a [group:children] section, they are module specific
-    # ------------------------------------------------------------------
-
-    # This entry should always be present - do not modify
-    [autodeploynode]
+This is a snippet from the default hosts file for this project.
+```
+    ---
     localhost ansible_connection=local
 
-    # Global group for module variables, should contain all other groups.
-    [bare_metal_os]
-    autodeploynode
-    deploy
+    [vpc]
+    vpc-ap-south-1 ansible_connection=local
 
-    # Host(s) to be deployed - modify as needed
-    [deploy]
-    hostname-1
+    [bastion]
+    bastion-1 ansible_connection=local
+
+    [manager]
+    manager-1 ansible_connection=local
+
+    [buildcam]
+    buildcam-1 ansible_connection=local
+
+    [redhat:children]
+    redhat6
+    redhat7
     ...
-
+    
 .. note::
 
     Do not modify a group of groups :code:`[group:children]`. These groups are defined
