@@ -83,7 +83,7 @@ ANSIBLE_SSH_ARGS="-F ssh_demo.cfg" ansible-playbook -i hosts demo.yml --vault-pa
 
 Actual shell sessions are disabled on the Bastion SSH jumpbox, use tunnel to endpoints in the Lab using:
 
-for an ssh target:
+For an ssh target:
 ```bash
 ssh -i username/id_rsa bastion_public_ip -l username -L port:targethost:22 -N
 ```
@@ -91,7 +91,7 @@ and then ssh to localhost -p port
 
 for rdp target:
 ```bash
-ssh -i username/id_rsa bastion_public_ip -l username -L port:targethost:3389 -N
+ssh -i username/id_rsa bastion_public_ip -l username -L port:_targethost_:3389 -N
 ```
 and point remote desktop at localhost and port number
 
