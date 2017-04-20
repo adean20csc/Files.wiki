@@ -112,7 +112,7 @@ The variables include:
  - EC2 instance tags
  - EC2 private / public IPs
 
-
+## Running the ACSDLAB playbook
 
 
 
@@ -138,6 +138,10 @@ ANSIBLE_SSH_ARGS="-F ssh_demo.cfg" ansible-playbook -i hosts build_cam.yml --vau
 ```bash
 ANSIBLE_SSH_ARGS="-F ssh_demo.cfg" ansible-playbook -i hosts demo.yml --vault-password-file ~/.vault_pass.txt --extra-vars "site_name=slmdemo"
 ```
+
+## Accessing the Deployed Instances
+
+The AWS EC2 instances deployed by this project are 
 
 ## SSH Tunneling and Proxy Access
 
