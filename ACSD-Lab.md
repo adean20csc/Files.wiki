@@ -86,12 +86,15 @@ The inventory is managed by the ``hosts`` file. It contains the hosts and host g
 
 **NOTE:**
 
-The Red Hat and Windows host groups were not combined because the are differences in how things are done in each version. The default deployment of this project is the same for each version, however, they can be customized easily since they are independent.
+The Red Hat and Windows host groups were not combined because there are differences in how things are done in each version. The default deployment of this project is the same for each version, however, they can be customized easily since they are independent.
     
 ### group_vars/all/main.yml
 
+The group_vars/all/main.yml file contains variables global to all hosts in the inventory. These variables are specific to the deployment and should be checked and edit as needed.
 
+### group_vars/groupname.yml
 
+The name of the files found in the group_vars/ folder should match the `[group]` name from the hosts inventory file. The file will only exist if there variables specific to that group that are not in the group_vars/all/main.yml file.
 
 
 ### Build AWS Lab Bastion, Management and Jenkins Service
