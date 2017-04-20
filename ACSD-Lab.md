@@ -86,29 +86,7 @@ The inventory is managed by the ``hosts`` file. It contains the hosts and host g
 
 **NOTE:**
 
-The ``hosts.ini`` will contain :code:`[group]` headings that correspond to a module or the role the host will have within the module. Each :code:`[group]` name should match the corresponding ``group_vars/group_name.yml`` group variable file if it has one. All hosts listed should be under a :code:`[group]` heading.
-
-This is a snippet from the default hosts file for this project.
-```
-    ---
-    localhost ansible_connection=local
-
-    [vpc]
-    vpc-ap-south-1 ansible_connection=local
-
-    [bastion]
-    bastion-1 ansible_connection=local
-
-    [manager]
-    manager-1 ansible_connection=local
-
-    [buildcam]
-    buildcam-1 ansible_connection=local
-
-    [redhat:children]
-    redhat6
-    redhat7
-    ...
+The Red Hat and Windows host groups were not combined because the are differences in how things are done in each version. The default deployment of this project is the same for each version, however, they can be customized easily since they are independent.
     
 ### group_vars/all/main.yml
 
