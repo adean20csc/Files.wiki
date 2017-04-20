@@ -90,12 +90,20 @@ The Red Hat and Windows host groups were not combined because there are differen
     
 ### group_vars/all/main.yml
 
-The group_vars/all/main.yml file contains variables global to all hosts in the inventory. These variables are specific to the deployment and should be checked and edit as needed.
+The group_vars/all/main.yml file contains variables global to all hosts in the inventory. These variables are specific to the deployment and should be reviewed and edited as needed.
+
+It includes variables for:
+ - AWS EC2 resources
+ - AWS Site and VPC
+ - AWS AMI versions
 
 ### group_vars/groupname.yml
 
-The name of the files found in the group_vars/ folder should match the `[group]` name from the hosts inventory file. The file will only exist if there variables specific to that group that are not in the group_vars/all/main.yml file.
+The name of the files found in the group_vars/ folder should match the `[group]` name from the hosts inventory file. The file will only exist if there are variables specific to that group that are not in the group_vars/all/main.yml file.
 
+### host_vars/hostname.yml
+
+The host_vars/hostname.yml file contains variables specific to that host. 
 
 ### Build AWS Lab Bastion, Management and Jenkins Service
 ```bash
